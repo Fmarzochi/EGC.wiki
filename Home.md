@@ -1,56 +1,53 @@
-# EGC - Everything Gemini Code
+# EGC - Extended Global Context
 
-  Your AI remembers what you decided, how you work, and where you left off. Across every session. Across every tool.
+Your AI remembers what you decided, how you work, and where you left off. Across every session. Across every tool.
 
-  **Version:** 0.9.0 | **License:** MIT | **Node.js:** >= 18
+**Version:** 1.1.10 | **License:** MIT | **Node.js:** >= 18
 
-  ---
+---
 
-  ## What EGC does
+## What EGC does
 
-  One install. Every tool. Persistent memory.
+One install. Every tool. Persistent memory.
 
-  After `sh install.sh`, two local MCP servers run in the background and the memory protocol is injected into the global instruction files for every AI coding tool you have installed. The AI calls
-  `get_state({})` at the start of each session and `update_state({...})` at the end. State lives at `~/.egc/state/` on your machine.
+After `npm install -g @egchq/egc && egc install`, two local MCP servers run in the background and the memory protocol is injected into the global instruction files for every AI coding tool you have installed. The AI calls `get_state({})` at the start of each session and `update_state({...})` at the end. State lives at `~/.egc/state/`, encrypted on your machine.
 
-  ---
+EGC also ships a prompt library: 63 agents, 230 skills, 77 commands, and 111 rules, written from real engineering sessions.
 
-  ## Pages
+---
 
-  | Page | Content |
-  |------|---------|
-  | [[Installation]] | Step-by-step install for Linux, macOS, and Windows |
-  | [[MCP-Servers]] | egc-memory and egc-guardian reference |
-  | [[CLI-Reference]] | All egc commands |
-  | [[Prompt-Library]] | 62 agents, 228 skills, 74 commands, 111 rules |
-  | [[Supported-Tools]] | Claude Code, AGY, Gemini CLI, Cursor, Codex, and more |
-  | [[Configuration]] | State files, environment variables, hooks |
-  | [[Security]] | Security model, guardian, vulnerability reporting |
-  | [[Architecture]] | Design decisions and consolidation history |
-  | [[Contributing]] | How to contribute |
+## Quick start
 
-  ---
+```bash
+npm install -g @egchq/egc
+egc install
+```
 
-  ## Quick start
+Or without a global install:
 
-  ```bash
-  git clone https://github.com/Fmarzochi/everything-gemini.git
-  cd everything-gemini
-  sh install.sh
-  egc doctor
+```bash
+npx @egchq/egc install
+```
 
-  ---
-  MCP servers at a glance
+Full guide: [Installation](https://github.com/Fmarzochi/EGC/blob/main/docs/installation.md)
 
-  egc-memory — persistent project memory
-  - get_state({}) reads context at session start
-  - update_state({...}) saves decisions at session end
+---
 
-  egc-guardian — security validation layer
-  - blocks shell injection, unsafe binaries, and writes to sensitive paths
+## MCP servers at a glance
 
-  ---
+**egc-memory** - persistent project memory
+- `get_state({})` reads context at session start
+- `update_state({...})` saves decisions at session end
 
-  ▎ Developed by Felipe Marzochi — Repository — Report a vulnerability
+**egc-guardian** - security validation layer
+- blocks shell injection, unsafe binaries, and writes to sensitive paths
 
-  ---
+---
+
+## Supported tools
+
+Claude Code, Cursor, Codex CLI, Gemini CLI, OpenCode, Windsurf, Amp, VS Code Copilot, Continue.dev, Antigravity, CodeBuddy, Zed, and more. Kiro and Trae support is in progress.
+
+---
+
+Developed by Felipe Marzochi. [Repository](https://github.com/Fmarzochi/EGC) - [Report a vulnerability](https://github.com/Fmarzochi/EGC/security)
