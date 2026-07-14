@@ -2,7 +2,7 @@
 
 Your AI remembers what you decided, how you work, and where you left off. Across every session. Across every tool.
 
-**Version:** 1.1.10 | **License:** MIT | **Node.js:** >= 18
+**Version:** 1.1.10 | **License:** MIT | **Node.js:** >= 20
 
 ---
 
@@ -46,7 +46,7 @@ Full guide: [Installation](https://github.com/Fmarzochi/EGC/blob/main/docs/insta
 
 ## Supported tools
 
-Claude Code, Cursor, Codex CLI, Gemini CLI, OpenCode, Windsurf, Amp, VS Code Copilot, Continue.dev, Antigravity, CodeBuddy, Zed, and more. Kiro and Trae support is in progress.
+Claude Code, Cursor, Codex CLI, Gemini CLI, OpenCode, Windsurf, Amp, VS Code Copilot, Continue.dev, Antigravity, CodeBuddy, Zed, Kiro, Trae, and more. See [Supported Tools](Supported-Tools) for the full tier breakdown.
 
 ---
 
