@@ -12,32 +12,38 @@ Without a recognized command, arguments are routed to `install` (so `egc typescr
 ## Commands
 
 | Command | What it does |
-|---|---|
-| `init` | First-run bootstrap: cognitive protocol plus MCP registration plus doctor |
-| `install` | Install EGC content into a supported target |
-| `plan` (alias: `install-plan`) | Inspect selective-install manifests and resolved plans |
-| `catalog` | Discover install profiles and component IDs |
-| `consult` | Recommend EGC components and profiles from a natural language query |
-| `consolidate` | Compact oversized project state files into layered summaries |
-| `list-installed` | Inspect install-state files for the current context |
-| `doctor` | Diagnose missing or drifted EGC-managed files |
-| `repair` | Restore drifted or missing EGC-managed files |
-| `auto-update` | Pull latest EGC changes and reinstall the current managed targets |
-| `status` | Query the EGC SQLite state store status summary |
-| `overview` | Aggregated read-only view of every per-project memory state |
-| `verify` | Run the project verification command and record a receipt for the commit gate |
-| `sessions` | List or inspect EGC sessions from the SQLite state store |
-| `replay` | List or replay recorded sessions with timeline scrubbing |
-| `prompt` (shorthand: `-p`) | Execute an LLM prompt via the Gemini backend (EGC Bridge) |
-| `session-inspect` | Emit canonical EGC session snapshots from dmux or Gemini history targets |
-| `loop-status` | Inspect Gemini transcripts for stale loop wakeups and pending tool results |
-| `uninstall` | Remove EGC-managed files recorded in install-state |
-| `watch` | Watch tool config files and sync state changes bidirectionally |
-| `telemetry` | Manage anonymous usage telemetry: `status`, `on`, `off` |
-| `dashboard` | Start the EGC Dashboard on `localhost:7890`. Use `stop` or `status` as sub-args |
-| `team` | Team memory sync: `init`, `sync`, or `status`. Share state across teammates |
-| `budget` | Budget guardian: set, check status, or reset token/cost limits per session |
-| `plugin` | Plugin registry: install, list, remove, update EGC plugins from npm or a local path |
+|---------|--------------|
+| `egc init` | First-run bootstrap (cognitive protocol + MCP registration + doctor) |
+| `egc install` | Install EGC content into a supported target |
+| `egc plan` | Inspect selective-install manifests and resolved plans |
+| `egc catalog` | Discover install profiles and component IDs |
+| `egc consult` | Recommend EGC components and profiles from a natural language query |
+| `egc consolidate` | Compact oversized project state files into layered summaries |
+| `egc list-installed` | Inspect install-state files for the current context |
+| `egc doctor` | Diagnose missing or drifted EGC-managed files |
+| `egc repair` | Restore drifted or missing EGC-managed files |
+| `egc auto-update` | Pull latest EGC changes and reinstall the current managed targets |
+| `egc status` | Query the EGC SQLite state store status summary |
+| `egc overview` | Aggregated read-only view of every per-project memory state |
+| `egc verify` | Run the project verification command and record a receipt for the commit gate |
+| `egc sessions` | List or inspect EGC sessions from the SQLite state store |
+| `egc replay` | List or replay recorded sessions with timeline scrubbing |
+| `egc prompt` | Execute an LLM prompt via the Gemini backend (EGC Bridge) |
+| `egc session-inspect` | Emit canonical EGC session snapshots from dmux or Gemini history targets |
+| `egc loop-status` | Inspect transcripts for stale loop wakeups and pending tool results |
+| `egc uninstall` | Remove EGC-managed files recorded in install-state |
+| `egc watch` | Watch tool config files and sync state changes bidirectionally |
+| `egc telemetry` | Manage anonymous usage telemetry (status, on, off) |
+| `egc dashboard` | Start the EGC Dashboard (stop and status as sub-args) |
+| `egc team` | Team memory sync: init, sync, or status |
+| `egc budget` | Budget guardian: set, status, reset token and cost limits per session |
+| `egc plugin` | Plugin registry: install, list, remove, update EGC plugins |
+| `egc run` | Run a command through the Token Crusher (--raw skips compression) |
+| `egc saved` | Accumulated Token Crusher savings, short summary |
+| `egc gain` | Full savings panel (--history for the run-by-run log) |
+| `egc discover` | Scan recent session transcripts for crushable output that skipped the crusher |
+| `egc claw` | NanoClaw REPL: persistent session-aware agent loop with Markdown history |
+| `egc harness-audit` | Score the harness setup across tool coverage, quality gates, memory, and security |
 
 `egc-install` is the legacy install entrypoint, retained for existing flows and equivalent to `egc install`.
 

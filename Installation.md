@@ -49,7 +49,7 @@ No `--target` flag needed: Continue.dev is auto-detected during install. EGC reg
 ```bash
 git clone https://github.com/Fmarzochi/EGC.git
 cd EGC
-sh install.sh
+sh scripts/install.sh
 ```
 
 ### What the installer does
@@ -69,7 +69,7 @@ Gemini CLI's free tier was discontinued for individual users in mid-2026. The `~
 ```powershell
 git clone https://github.com/Fmarzochi/EGC.git
 cd EGC
-.\install.ps1
+.\scripts\install.ps1
 ```
 
 Notes:

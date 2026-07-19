@@ -1,8 +1,8 @@
 # EGC - Extended Global Context
 
-Your AI remembers what you decided, how you work, and where you left off. Across every session. Across every tool.
+EGC gives every AI agent the same brain: persistent memory that remembers, understands, protects, filters, and coordinates across every session and every tool.
 
-**Version:** 1.1.10 | **License:** MIT | **Node.js:** >= 20
+**Version:** 1.1.14 | **License:** MIT | **Node.js:** >= 20
 
 ---
 
