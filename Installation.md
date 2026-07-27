@@ -122,7 +122,7 @@ Cost tracking requires the Claude provider; other tools show token usage where a
 
 ## Enforcement
 
-Validation does not depend on the AI choosing to cooperate. EGC installs harness hooks that run on every tool call: each shell command and file write is validated before it executes, and destructive commands, credential paths, and force pushes are blocked, including inside compound commands. If the validator is ever missing, hooks fail open so you are never locked out of your own tool.
+Validation does not depend on the AI choosing to cooperate. EGC installs harness hooks that run on every tool call: each shell command and file write is validated before it executes, and destructive commands, credential paths, and force pushes are blocked, including inside compound commands. If the dispatcher itself errors, hooks fail closed rather than silently letting the command through (fixed in v1.1.16, previously a fail-open bug).
 
 With a provider API key (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `OPENROUTER_API_KEY`), EGC also understands session intent semantically, in any language, with no predefined phrases. Without a key, these LLM-dependent features do nothing, and the lifecycle hooks still guarantee your state is saved.
 

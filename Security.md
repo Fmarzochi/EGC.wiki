@@ -34,6 +34,12 @@ EGC is a local-first AI memory and orchestration runtime. It has no network serv
 - **CI/CD**: fork pull requests do not get repository secrets; `pull_request_target` is not used in any workflow; workflows default to `permissions: contents: read`; the release workflow only triggers on maintainer-pushed version tags; third-party actions are pinned to commit SHAs.
 - **State encryption**: state files under `~/.egc/state/` are encrypted at rest with AES-256-GCM. A TOCTOU race in the encryption key generation path (`loadOrCreateEncKey`), where two concurrent `egc-memory` processes starting before the key file existed could each generate a different key, was fixed in v1.1.9 by making key publication atomic (write-to-temp plus `fs.linkSync`).
 - **Credential path denylist**: `egc-guardian` blocks writes to the specific credential files each AI tool stores (OAuth tokens, session files, API keys) rather than whole config directories, a change made in v1.1.8 after the previous whole-directory block was found to break legitimate functionality without adding real security.
+- **Destructive-CLI hard blocks**: `docker system prune`, `docker rm/rmi`, `docker run --privileged` or host mounts, `gh repo delete`, `gh api -X DELETE`, and `prisma migrate reset` / `--force-reset` / `db execute` return a hard DANGEROUS verdict instead of an advisory warning (v1.1.16, #1041). An absolute-path bypass (`/bin/rm`, `/usr/bin/mv`) was closed the same release (#1012).
+- **Bash hook dispatcher fails closed**: an error in the dispatcher's own plumbing used to fail open, silently disabling every guard (Guardian validate, GateGuard) for that command. It now fails closed instead (v1.1.16, #1019), the most critical finding of that release's security audit.
+- **`auto_learn` write-target validation**: `target_file` is checked against protected paths and must stay inside the project root, closing a write-outside-sandbox path (v1.1.16, #1009).
+- **`core.hooksPath` bypass closed**: git hook-path overrides are now matched case-insensitively, closing a DCO/CI bypass (v1.1.16, #1013).
+- **`republish.yml` command injection closed**: the version input is validated instead of interpolated directly into a shell command (v1.1.16, #1027).
+- **Docker hardened**: images run as a non-root user via a multi-stage build that keeps the build toolchain out of the final image, and a `.dockerignore` keeps `.git`, `.env`, and `node_modules` out of the build context (v1.1.16, #1036, #1028).
 
 ## Known limitations
 

@@ -2,7 +2,7 @@
 
 EGC gives every AI agent the same brain: persistent memory that remembers, understands, protects, filters, and coordinates across every session and every tool.
 
-**Version:** 1.1.14 | **License:** Apache 2.0 | **Node.js:** >= 20
+**Version:** 1.1.17 | **License:** Apache 2.0 | **Node.js:** >= 20
 
 ---
 
@@ -46,7 +46,7 @@ Full guide: [Installation](https://github.com/Fmarzochi/EGC/blob/main/docs/insta
 
 ## Supported tools
 
-Claude Code, Cursor, Codex CLI, Gemini CLI, OpenCode, Windsurf, Amp, VS Code Copilot, Continue.dev, Antigravity, CodeBuddy, Zed, Kiro, Trae, and more. See [Supported Tools](Supported-Tools) for the full tier breakdown.
+23 tools: Claude Code, Cursor, Codex CLI, Gemini CLI, Antigravity, OpenCode, Windsurf, Amp, VS Code Copilot, Zed, Continue.dev, Kiro, Trae, CodeBuddy, JetBrains Junie, Goose, Amazon Q Developer, OpenHands, Aider, Warp, Roo Code, Cline, and Qwen Code. See [Supported Tools](Supported-Tools) for the full tier breakdown.
 
 ---
 
