@@ -2,7 +2,7 @@
 
 EGC gives every AI agent the same brain: persistent memory that remembers, understands, protects, filters, and coordinates across every session and every tool.
 
-**Version:** 1.1.17 | **License:** Apache 2.0 | **Node.js:** >= 20
+**Version:** 1.1.18 | **License:** Apache 2.0 | **Node.js:** >= 20
 
 ---
 
@@ -12,7 +12,7 @@ One install. Every tool. Persistent memory.
 
 After `npm install -g @egchq/egc && egc install`, two local MCP servers run in the background and the memory protocol is injected into the global instruction files for every AI coding tool you have installed. The AI calls `get_state({})` at the start of each session and `update_state({...})` at the end. State lives at `~/.egc/state/`, encrypted on your machine.
 
-EGC also ships a prompt library: 63 agents, 230 skills, 77 commands, and 111 rules, written from real engineering sessions.
+EGC also ships a prompt library: 61 agents, 230 skills, 77 commands, and 109 rules, written from real engineering sessions.
 
 ---
 
