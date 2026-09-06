@@ -4,9 +4,9 @@
 
 EGC's runtime is two Model Context Protocol servers running as local stdio processes: `egc-memory` (state persistence) and `egc-guardian` (validation and catalog routing). Both are TypeScript projects compiled with `tsc`, source in `mcp/servers/egc-memory/` and `mcp/servers/egc-guardian/`. See [[MCP-Servers]] for the full tool list.
 
-`egc-memory` stores state in a SQLite database with WAL mode and a message-queue write-arbitration layer to prevent concurrent-write conflicts. State content is encrypted at rest with AES-256-GCM before touching disk.
+`egc-memory` stores state in a SQLite database with WAL mode and a message-queue write-arbitration layer to prevent concurrent-write conflicts; native sqlite3 when its binary loads, the portable sql.js engine behind the same API otherwise. State content is encrypted at rest with AES-256-GCM before touching disk. Memory has two scopes since v1.1.12: one state per project branch, plus a user-wide global scope for transversal preferences and lessons.
 
-`egc-guardian` intercepts every shell command and file write through `PreToolUse` hooks installed in each supported tool, and routes free-text prompts against the component catalog (agents, skills, rules) via `orchestrate_task`, using semantic LLM routing when a provider key is configured and local keyword scoring otherwise.
+`egc-guardian` intercepts every shell command and file write through `PreToolUse` hooks installed in each supported tool, and routes free-text prompts against the component catalog (agents, skills, rules) via `orchestrate_task`, using local keyword scoring by default and semantic LLM routing only when `EGC_LLM_ROUTING=1` and a provider key are both set. It also offers `validate_content`, an advisory prompt-injection scan for untrusted content.
 
 ## Cross-harness design
 
@@ -42,7 +42,7 @@ Source: `docs/governance/SUBSYSTEM-MAP.md`. This file classifies subsystems as A
 | `manifests/install-{modules,profiles,components}.json` | Install adapter driver, defines profiles and modules |
 | `mcp/servers/egc-guardian/`, `mcp/servers/egc-memory/` | The two MCP servers |
 | `tests/` | Test suite (`tests/run-all.js` runs everything matching `**/*.test.js`) |
-| `install.sh`, `install.ps1` | Cross-platform install entrypoints |
+| `scripts/install.sh`, `scripts/install.ps1` | Cross-platform install entrypoints (the shell script re-executes itself under bash) |
 
 Some paths are explicitly marked DORMANT in the source-of-truth map (present in the repository but not currently wired into any execution path): `scripts/runtime/` (router, mount-all, unmount-all, activator beyond `discovery.js`), `scripts/orchestration/router.py`, and a handful of Python test files excluded from the JS test runner's glob. The map instructs contributors not to revive dormant paths opportunistically without updating the documentation to say so.
 
@@ -53,3 +53,11 @@ Some paths are explicitly marked DORMANT in the source-of-truth map (present in 
 ## Adding a new harness
 
 Per `docs/spec/integration-tiers.md`: choose a tier based on what the target tool actually consumes. MCP and instruction files only: Tier 3, add MCP registration to `install.sh` and a target name to `scripts/bootstrap-cognitive.js`. Filesystem skills/agents/rules with a custom layout: Tier 2, create a `.{tool}/install.sh` following the Kiro/Trae shape. Filesystem skills/agents/rules with the canonical layout: Tier 1, add an adapter to `scripts/lib/install-targets/` and register it, plus manifest entries. Tier 1 is preferred when possible.
+
+## Beyond the two servers
+
+Three more runtime pieces ship in the same package and are wired by `egc init` on hook-capable harnesses:
+
+- **Token Crusher**: compresses noisy shell output (`git log`, `git diff`, test runners, package managers, large `gh --json` payloads) before it reaches the model, through `egc run`, an automatic bash-hook rewrite, and a PATH-level binary shim (`egc crusher-shim`) for tools without hook rewrite support. Savings are kept in a local ledger read by `egc saved` and `egc gain`.
+- **EGC Scrubber** (v1.1.21): a deterministic, fail-open Write/Edit hook that strips invisible Unicode carriers and long dashes from content you own, plus a commit hook that removes AI co-authorship trailers; the `content-scrubber` skill and CLI cover batch use and file metadata.
+- **Session mesh** (v1.1.19): a durable event bus in the state store with wake-on-write delivery (`session_wait`), cooperative path locks, presence and territories, taught to every install by cognitive protocol v5 and reinforced by a native turn-boundary notice on the harnesses whose hooks can inject context. See [[Supported-Tools]] for the per-harness map.

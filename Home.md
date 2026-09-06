@@ -2,7 +2,7 @@
 
 EGC gives every AI agent the same brain: persistent memory that remembers, understands, protects, filters, and coordinates across every session and every tool.
 
-**Version:** 1.1.18 | **License:** Apache 2.0 | **Node.js:** >= 20
+**Version:** 1.1.21 | **License:** Apache 2.0 | **Node.js:** >= 20
 
 ---
 
@@ -12,7 +12,9 @@ One install. Every tool. Persistent memory.
 
 After `npm install -g @egchq/egc && egc install`, two local MCP servers run in the background and the memory protocol is injected into the global instruction files for every AI coding tool you have installed. The AI calls `get_state({})` at the start of each session and `update_state({...})` at the end. State lives at `~/.egc/state/`, encrypted on your machine.
 
-EGC also ships a prompt library: 61 agents, 230 skills, 77 commands, and 109 rules, written from real engineering sessions.
+Around the two servers, the package also ships the Token Crusher (compresses noisy shell output before it reaches the model), the EGC Scrubber (strips AI provenance marks from content you own as it is written), and a real-time session mesh so parallel sessions announce presence, claim paths, and hand work to each other.
+
+EGC also ships a prompt library: 61 agents, 232 skills, 77 commands, and 109 rules, written from real engineering sessions.
 
 ---
 
@@ -21,9 +23,11 @@ EGC also ships a prompt library: 61 agents, 230 skills, 77 commands, and 109 rul
 ```bash
 npm install -g @egchq/egc
 egc install
+cd your-project
+egc init
 ```
 
-Or without a global install:
+`egc install` prepares the runtime for every detected tool; `egc init`, run once per project, bootstraps the memory protocol, registers the MCP servers, and verifies the setup. Without a global install:
 
 ```bash
 npx @egchq/egc install
@@ -35,18 +39,21 @@ Full guide: [Installation](https://github.com/Fmarzochi/EGC/blob/main/docs/insta
 
 ## MCP servers at a glance
 
-**egc-memory** - persistent project memory
+**egc-memory** - persistent project memory, lessons, team sync, and the session bus (24 tools)
 - `get_state({})` reads context at session start
 - `update_state({...})` saves decisions at session end
 
-**egc-guardian** - security validation layer
-- blocks shell injection, unsafe binaries, and writes to sensitive paths
+**egc-guardian** - validation and routing layer (6 tools)
+- blocks shell injection, destructive commands, and writes to credential paths
+- routes every prompt against the component catalog
+
+See [MCP Servers](MCP-Servers) for the full tool list.
 
 ---
 
 ## Supported tools
 
-23 tools: Claude Code, Cursor, Codex CLI, Gemini CLI, Antigravity, OpenCode, Windsurf, Amp, VS Code Copilot, Zed, Continue.dev, Kiro, Trae, CodeBuddy, JetBrains Junie, Goose, Amazon Q Developer, OpenHands, Aider, Warp, Roo Code, Cline, and Qwen Code. See [Supported Tools](Supported-Tools) for the full tier breakdown.
+20 tools: Claude Code, Antigravity, Cursor, Codex CLI, OpenCode, CodeBuddy, Windsurf, Amp, VS Code Copilot, Zed, Kiro, Trae, JetBrains Junie, Goose, Amazon Q Developer CLI, OpenHands, Aider, Cline, Warp, and Qwen Code. See [Supported Tools](Supported-Tools) for the full tier breakdown.
 
 ---
 

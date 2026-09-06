@@ -1,13 +1,13 @@
 # Prompt Library
 
-Beyond the memory and safety runtime, EGC ships a library of prompt-engineered components. Counted directly from the repository:
+Beyond the memory and safety runtime, EGC ships a library of prompt-engineered components. Counted directly from the repository by `scripts/ci/catalog.js`, the same script that feeds the README:
 
 | Component | Location | Count |
 |---|---|---|
-| Agents | `agents/*.md` | 63 |
-| Skills | `skills/*/SKILL.md` | 230 |
+| Agents | `agents/*.md` | 61 |
+| Skills | `skills/*/SKILL.md` | 232 |
 | Commands | `commands/*.md` | 77 |
-| Rules | `rules/`, across 19 language and domain namespaces | 111 |
+| Rules | `rules/`, across 19 language and domain namespaces | 109 |
 
 You do not need any of this to use EGC: the persistent memory (`egc-memory`) and safety layer (`egc-guardian`) work the same with or without the prompt library installed. `egc install` asks interactively whether to install it, and the prompt is skipped automatically in CI.
 

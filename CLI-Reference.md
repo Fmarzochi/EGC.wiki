@@ -16,6 +16,7 @@ Without a recognized command, arguments are routed to `install` (so `egc typescr
 | `egc init` | First-run bootstrap (cognitive protocol + MCP registration + doctor) |
 | `egc install` | Install EGC content into a supported target |
 | `egc plan` | Inspect selective-install manifests and resolved plans |
+| `egc install-plan` | Alias for `plan` |
 | `egc catalog` | Discover install profiles and component IDs |
 | `egc consult` | Recommend EGC components and profiles from a natural language query |
 | `egc consolidate` | Compact oversized project state files into layered summaries |
@@ -46,7 +47,7 @@ Without a recognized command, arguments are routed to `install` (so `egc typescr
 | `egc claw` | NanoClaw REPL: persistent session-aware agent loop with Markdown history |
 | `egc harness-audit` | Score the harness setup across tool coverage, quality gates, memory, and security |
 
-`egc-install` is the legacy install entrypoint, retained for existing flows and equivalent to `egc install`.
+`egc-install` is the legacy install entrypoint, retained for existing flows and equivalent to `egc install`. Since v1.1.21 `egc help <command>` exits 0 for every subcommand, including `crusher-shim`, `session-inspect`, `prompt` and `claw`.
 
 ## Global flags
 

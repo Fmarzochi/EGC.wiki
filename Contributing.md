@@ -42,6 +42,8 @@ Every commit needs a `Signed-off-by` line (Developer Certificate of Origin). Run
 | CodeRabbit | AI code review |
 | PR Size | Fails if the PR changes more than 150 code files |
 
+Other workflows in `.github/workflows/` also run on pull requests: CodeQL, ClusterFuzzLite, coverage, Socket Security, OpenSSF Scorecard, and a PR text leak check.
+
 First-time contributors from a fork need a maintainer to click "Approve and run" in the Actions tab before checks run; this is expected, do not close and reopen the PR.
 
 ## Adding a skill
@@ -78,7 +80,7 @@ stack: ["*"]
 
 ## Adding a hook
 
-Hooks live in `hooks/hooks.json` and are implemented in `scripts/hooks/`. Types: `PreToolUse`, `PostToolUse`, `SessionStart`, `Stop`. The matcher must be specific, the hook must identify itself as `[EGC Hook]` in its output, and it must be tested locally before submission.
+Hooks live in `hooks/hooks.json` and are implemented in `scripts/hooks/`. Event types: `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `UserPromptSubmit`, `SessionStart`, `SessionEnd`, `PreCompact`, `Stop`. The matcher must be specific, the hook must identify itself as `[EGC Hook]` in its output, and it must be tested locally before submission.
 
 ## Adding a command
 
@@ -108,7 +110,7 @@ Any change touching a file shared across concurrent EGC processes (the encryptio
 
 ```bash
 npm ci
-npm run build     # compiles the two MCP servers (TypeScript -> dist/)
+npm run build     # compiles the two MCP servers (TypeScript to build/)
 node tests/run-all.js
 ```
 
