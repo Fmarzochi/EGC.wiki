@@ -20,6 +20,7 @@ Without a recognized command, arguments are routed to `install` (so `egc typescr
 | `egc catalog` | Discover install profiles and component IDs |
 | `egc consult` | Recommend EGC components and profiles from a natural language query |
 | `egc consolidate` | Compact oversized project state files into layered summaries |
+| `egc export` | Print the decrypted memory document for a project or the global scope, as text or JSON |
 | `egc list-installed` | Inspect install-state files for the current context |
 | `egc doctor` | Diagnose missing or drifted EGC-managed files |
 | `egc repair` | Restore drifted or missing EGC-managed files |
@@ -87,6 +88,21 @@ egc watch --project /path/to/project --quiet
 egc telemetry status
 egc telemetry off
 ```
+
+### Export a project memory
+
+```bash
+# the current directory, as the stored Markdown document
+egc export
+
+# another project, as JSON
+egc export --project /path/to/other-app --json
+
+# the global scope shared by all projects
+egc export --scope global
+```
+
+Read-only: the state file and the key are never modified. Exit codes: 0 printed, 1 usage error or a state file or key that cannot be read or trusted, 2 no memory for the scope, 3 encrypted memory whose key is missing.
 
 ## Install profiles
 
