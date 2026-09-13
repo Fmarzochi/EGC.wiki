@@ -52,7 +52,7 @@ Some paths are explicitly marked DORMANT in the source-of-truth map (present in 
 
 ## Adding a new harness
 
-Per `docs/spec/integration-tiers.md`: choose a tier based on what the target tool actually consumes. MCP and instruction files only: Tier 3, add MCP registration to `install.sh` and a target name to `scripts/bootstrap-cognitive.js`. Filesystem skills/agents/rules with a custom layout: Tier 2, create a `.{tool}/install.sh` following the Kiro/Trae shape. Filesystem skills/agents/rules with the canonical layout: Tier 1, add an adapter to `scripts/lib/install-targets/` and register it, plus manifest entries. Tier 1 is preferred when possible.
+Per `docs/spec/integration-tiers.md`: choose a tier based on what the target tool actually consumes. MCP and instruction files only: Tier 3, add the tool to the shared MCP registration list in `scripts/lib/mcp-register.js` (used by `egc init` and, through `mcp-register-cli.js`, by both shell installers) and a target name to `scripts/bootstrap-cognitive.js`. Filesystem skills/agents/rules with a custom layout: Tier 2, create a `.{tool}/install.sh` following the Kiro/Trae shape. Filesystem skills/agents/rules with the canonical layout: Tier 1, add an adapter to `scripts/lib/install-targets/` and register it, plus manifest entries. Tier 1 is preferred when possible.
 
 ## Beyond the two servers
 
@@ -60,4 +60,4 @@ Three more runtime pieces ship in the same package and are wired by `egc init` o
 
 - **Token Crusher**: compresses noisy shell output (`git log`, `git diff`, test runners, package managers, large `gh --json` payloads) before it reaches the model, through `egc run`, an automatic bash-hook rewrite, and a PATH-level binary shim (`egc crusher-shim`) for tools without hook rewrite support. Savings are kept in a local ledger read by `egc saved` and `egc gain`.
 - **EGC Scrubber** (v1.1.21): a deterministic, fail-open Write/Edit hook that strips invisible Unicode carriers and long dashes from content you own, plus a commit hook that removes AI co-authorship trailers; the `content-scrubber` skill and CLI cover batch use and file metadata.
-- **Session mesh** (v1.1.19): a durable event bus in the state store with wake-on-write delivery (`session_wait`), cooperative path locks, presence and territories, taught to every install by cognitive protocol v5 and reinforced by a native turn-boundary notice on the harnesses whose hooks can inject context. See [[Supported-Tools]] for the per-harness map.
+- **Session mesh** (v1.1.19): a durable event bus in the state store with wake-on-write delivery (`session_wait`), cooperative path locks, presence and territories, taught to every install by the cognitive protocol (v5 in v1.1.21, v6 on main for the next release) and reinforced by a native turn-boundary notice on the harnesses whose hooks can inject context. See [[Supported-Tools]] for the per-harness map.
