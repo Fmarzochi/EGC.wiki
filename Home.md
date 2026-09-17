@@ -14,7 +14,7 @@ After `npm install -g @egchq/egc && egc install`, two local MCP servers run in t
 
 Around the two servers, the package also ships the Token Crusher (compresses noisy shell output before it reaches the model), the EGC Scrubber (strips AI provenance marks from content you own as it is written), and a real-time session mesh so parallel sessions announce presence, claim paths, and hand work to each other.
 
-EGC also ships a prompt library: 61 agents, 232 skills, 77 commands, and 109 rules, written from real engineering sessions.
+EGC also ships a prompt library: 61 agents, 232 skills, 77 commands, and 109 rules, written from real engineering sessions. It is optional: a bare `egc install` asks whether to add it (default no), and `egc install --prompt-library` adds it without the question.
 
 ---
 

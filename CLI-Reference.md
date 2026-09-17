@@ -14,7 +14,7 @@ Without a recognized command, arguments are routed to `install` (so `egc typescr
 | Command | What it does |
 |---------|--------------|
 | `egc init` | First-run bootstrap (cognitive protocol + MCP registration + doctor) |
-| `egc install` | Install EGC content into a supported target |
+| `egc install` | Bare: set up the engine and ask about the prompt library (default no; `--prompt-library` and `--no-prompt-library` decide without the question). With `--target` and `--profile`: install the library into one tool |
 | `egc plan` | Inspect selective-install manifests and resolved plans |
 | `egc install-plan` | Alias for `plan` |
 | `egc catalog` | Discover install profiles and component IDs |

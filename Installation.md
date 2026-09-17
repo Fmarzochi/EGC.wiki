@@ -67,7 +67,7 @@ The script re-executes itself under bash when `sh` is dash and stops with a plai
 2. Initializes the local SQLite database
 3. Runs the cognitive bootstrap: writes the memory protocol into `~/.claude/CLAUDE.md`, `~/.gemini/GEMINI.md` (Antigravity's home), and equivalent files for each detected tool
 4. Registers both MCP servers in every detected tool's config file
-5. Asks interactively whether to install the prompt library (agents, skills, commands): skipped automatically in CI
+5. Asks whether to install the prompt library (agents, skills, commands) at an interactive terminal, default no; `--prompt-library` answers yes, `--no-prompt-library` skips the question, and CI never sees the prompt (v1.1.22)
 
 Gemini CLI, Continue.dev, and Roo Code were retired from the install package in v1.1.19 after their vendors discontinued them. Antigravity succeeds Gemini CLI on the same `~/.gemini` home: `egc install --target antigravity`.
 

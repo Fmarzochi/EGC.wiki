@@ -9,7 +9,7 @@ Beyond the memory and safety runtime, EGC ships a library of prompt-engineered c
 | Commands | `commands/*.md` | 77 |
 | Rules | `rules/`, across 19 language and domain namespaces | 109 |
 
-You do not need any of this to use EGC: the persistent memory (`egc-memory`) and safety layer (`egc-guardian`) work the same with or without the prompt library installed. `egc install` asks interactively whether to install it, and the prompt is skipped automatically in CI.
+You do not need any of this to use EGC: the persistent memory (`egc-memory`) and safety layer (`egc-guardian`) work the same with or without the prompt library installed. Since v1.1.22 a bare `egc install` sets up the engine and asks about the library only at an interactive terminal, default no; `egc install --prompt-library` adds it to every detected tool without asking, `--no-prompt-library` skips the question, and CI never sees the prompt. Existing installs keep their profile on auto-update.
 
 ## Agents
 

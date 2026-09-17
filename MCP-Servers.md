@@ -2,7 +2,7 @@
 
 EGC ships two Model Context Protocol servers, both local stdio processes with no network exposure: `egc-memory` (persistent project memory, lessons, team sync, session bus) and `egc-guardian` (command, write and content validation, catalog routing). Together they expose 30 tools, listed below with the input schemas from the source (`mcp/servers/egc-memory/src/index.ts` and `mcp/servers/egc-guardian/src/index.ts`).
 
-Both are registered automatically by the installers and by `egc init` in every supported tool's MCP config. You do not invoke them by hand: the AI calls them as part of the memory and safety protocol EGC injects into each tool's instruction file (cognitive protocol v5 since v1.1.21, v6 on main for the next release).
+Both are registered automatically by the installers and by `egc init` in every supported tool's MCP config. You do not invoke them by hand: the AI calls them as part of the memory and safety protocol EGC injects into each tool's instruction file (cognitive protocol v6 since v1.1.22: the state store is owned by the memory server, encrypted and per branch, never read from disk, and the protocol says what to do when get_state is missing).
 
 ---
 
