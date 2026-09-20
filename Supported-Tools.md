@@ -9,7 +9,7 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | Tier | Name | What ships | Install pipeline |
 |---|---|---|---|
 | 1 | Full unified | Skills, agents, rules, hooks, MCP, install manifest | `scripts/install-apply.js` via the shared install-target registry |
-| 2 | Custom-script | Tool-specific assets via a dedicated installer | `.{tool}/install.sh` called from the shell installer |
+| 2 | Custom-script (retired) | Formerly tool-specific assets via a dedicated shell script | none: Kiro, Trae and CodeBuddy assets ship through their Tier 1 adapters |
 | 3 | Protocol-only | MCP server registration plus memory protocol injection | `scripts/bootstrap-cognitive.js` plus the shell installer's MCP registration |
 
 ## The 20 harnesses
@@ -26,8 +26,8 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | 8 | Amp | 1 | `amp` | `~/.amp/skills/<name>/SKILL.md`; Guardian and Token Crusher wired through Amp's plugin API (`.amp/plugins/` or `~/.config/amp/plugins/`) |
 | 9 | VS Code Copilot | 1 | `copilot` | `~/.github/skills/<name>/SKILL.md` |
 | 10 | Zed | 1 | `zed` | `~/.config/zed/skills/<name>/`; bootstrap into `~/.config/zed/AGENTS.md`; MCP registration into `context_servers` is done by `egc init` and the shell installers, not by the target |
-| 11 | Kiro | 1 | `kiro` | `~/.kiro/skills/<name>/` (home) and `.kiro/skills/<name>/` (project); the legacy `.kiro/install.sh` still handles project-local agents, steering docs, hooks, and settings |
-| 12 | Trae | 1 | `trae` | `.trae/skills/<name>/` (project only); the legacy `.trae/install.sh` still handles commands, agents, rules, and the `~/.trae/MEMORY.md` memory protocol (`TRAE_ENV=cn` for `~/.trae-cn/`) |
+| 11 | Kiro | 1 | `kiro` | `~/.kiro/skills/<name>/` (home) and `.kiro/skills/<name>/` (project); project-local agents, steering docs, hooks and settings ship through the same Tier 1 adapter since the custom script was retired |
+| 12 | Trae | 1 | `trae` | `.trae/skills/<name>/` (project only); commands, agents, rules and the `~/.trae/MEMORY.md` memory protocol ship through the same Tier 1 adapter since the custom script was retired (`TRAE_ENV=cn` for `~/.trae-cn/`) |
 | 13 | JetBrains Junie | 1 | `junie` | `.junie/guidelines.md` (project only) |
 | 14 | Goose | 1 | `goose` | `~/.agents/skills/<name>/SKILL.md` (shared with Codex); Guardian via a `PreToolUse` hook at `~/.agents/plugins/egc-guardian/`; no Token Crusher |
 | 15 | Amazon Q Developer CLI | 1 | `amazonq` | `.amazonq/rules/` (project) plus `.amazonq/cli-agents/egc-guardian.json` (project and home); Guardian via a `preToolUse` custom-agent hook, activated with `q settings chat.defaultAgent egc-guardian` or `--agent egc-guardian`; no Token Crusher |
@@ -37,7 +37,7 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | 19 | Warp | 1 | `warp` | `.warp/skills/<name>.md` plus a skill index merged into the project root `AGENTS.md` (project only); uninstall removes only the EGC block |
 | 20 | Qwen Code | 1 | `qwen` | `.qwen/skills/<name>/SKILL.md` (project only); no hook wiring |
 
-Kiro's and Trae's skill distribution runs on the unified pipeline; their non-skill assets still ship through their original `.{tool}/install.sh` scripts, so both remain first-class but technically hybrid.
+Kiro, Trae and CodeBuddy are fully on the unified pipeline: their non-skill assets moved into the Tier 1 adapters and the shell scripts they used to depend on no longer exist in the repository.
 
 ## Session mesh per harness
 

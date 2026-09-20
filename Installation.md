@@ -27,7 +27,7 @@ egc init
 
 This bootstraps the cognitive protocol, registers the MCP servers, configures project-local memory protections, verifies the setup, and starts the dashboard when you are at an interactive terminal.
 
-The 1.1.21 release ends `egc init` with the full doctor report. On the main branch (#1384, next release) the run ends with a compact install check instead: a healthy install is one line (`12 targets healthy`), only targets that need attention are listed, each with the exact command to run, and `Installation complete.` is the last line. The full report stays one command away with `egc doctor`.
+Up to 1.1.21 `egc init` ended with the full doctor report. Since 1.1.22 (#1384) the run ends with a compact install check instead: a healthy install is one line (`12 targets healthy`), only targets that need attention are listed, each with the exact command to run, and `Installation complete.` is the last line. The full report stays one command away with `egc doctor`.
 
 ### VS Code + GitHub Copilot
 

@@ -34,7 +34,7 @@ Every commit needs a `Signed-off-by` line (Developer Certificate of Origin). Run
 | CLA | First-time contributors have signed the CLA |
 | DCO | Every commit has `Signed-off-by` |
 | CI / test | `node tests/run-all.js` on Linux, macOS, Windows, Node 20 and 22, npm/yarn/bun |
-| CI / lint | ESLint on `scripts/` and `tests/`; markdownlint on all `.md` files in `agents/`, `skills/`, `commands/`, `rules/` |
+| CI / lint | ESLint on `scripts/`, `tests/` and the TypeScript of both MCP servers (`mcp/servers/*/src/`); markdownlint on all `.md` files in `agents/`, `skills/`, `commands/`, `rules/` |
 | CI / validate | Structure validators for agents, hooks, skills, commands, install manifests, rules, unicode safety |
 | CI / security | `npm audit --audit-level=high` |
 | Dependency Review | Blocks dependencies with incompatible licenses or known CVEs |

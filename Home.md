@@ -2,7 +2,7 @@
 
 EGC gives every AI agent the same brain: persistent memory that remembers, understands, protects, filters, and coordinates across every session and every tool.
 
-**Version:** 1.1.21 | **License:** Apache 2.0 | **Node.js:** >= 20
+**Version:** 1.1.22 | **License:** Apache 2.0 | **Node.js:** >= 20
 
 ---
 

@@ -24,7 +24,7 @@ egc catalog show framework:nextjs
 
 ## Install targets
 
-`--target` selects which AI tool to install into. Valid values match the harness target ids in [[Supported-Tools]]: `claude`, `antigravity`, `cursor`, `codex`, `opencode`, `codebuddy`, `windsurf`, `amp`, `copilot`, `zed`, `kiro`, `trae`, `junie`, `goose`, `amazonq`, `openhands`, `aider`, `cline`, `warp`, `qwen`, plus `egc` for the generic/base install. Kiro's and Trae's non-skill assets still ship through their own `.kiro/install.sh` and `.trae/install.sh` scripts.
+`--target` selects which AI tool to install into. Valid values match the harness target ids in [[Supported-Tools]]: `claude`, `antigravity`, `cursor`, `codex`, `opencode`, `codebuddy`, `windsurf`, `amp`, `copilot`, `zed`, `kiro`, `trae`, `junie`, `goose`, `amazonq`, `openhands`, `aider`, `cline`, `warp`, `qwen`, plus `egc` for the generic/base install. Kiro's and Trae's non-skill assets ship through their Tier 1 adapters; the shell scripts they used to depend on were retired.
 
 The retired ids `gemini`, `continue`, and `roocode` are still recognized so that `install`, `doctor`, `repair`, and `auto-update` explain the retirement instead of calling a formerly valid id unknown.
 

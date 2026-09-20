@@ -52,7 +52,7 @@ Some paths are explicitly marked DORMANT in the source-of-truth map (present in 
 
 ## Adding a new harness
 
-Per `docs/spec/integration-tiers.md`: choose a tier based on what the target tool actually consumes. MCP and instruction files only: Tier 3, add the tool to the shared MCP registration list in `scripts/lib/mcp-register.js` (used by `egc init` and, through `mcp-register-cli.js`, by both shell installers) and a target name to `scripts/bootstrap-cognitive.js`. Filesystem skills/agents/rules with a custom layout: Tier 2, create a `.{tool}/install.sh` following the Kiro/Trae shape. Filesystem skills/agents/rules with the canonical layout: Tier 1, add an adapter to `scripts/lib/install-targets/` and register it, plus manifest entries. Tier 1 is preferred when possible.
+Per `docs/spec/integration-tiers.md`: choose a tier based on what the target tool actually consumes. MCP and instruction files only: Tier 3, add the tool to the shared MCP registration list in `scripts/lib/mcp-register.js` (used by `egc init` and, through `mcp-register-cli.js`, by both shell installers) and a target name to `scripts/bootstrap-cognitive.js`. Filesystem skills, agents or rules, whatever the layout: Tier 1, add an adapter to `scripts/lib/install-targets/` and register it, plus manifest entries. Tier 2 (a `.{tool}/install.sh` of its own) is retired: Kiro, Trae and CodeBuddy moved their custom assets into Tier 1 adapters and those scripts no longer exist. Tier 1 is the answer for every tool with filesystem assets; Tier 3 for thin clients.
 
 ## Beyond the two servers
 

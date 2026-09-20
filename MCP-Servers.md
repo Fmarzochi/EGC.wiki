@@ -29,11 +29,11 @@ Storage engine: SQLite with WAL mode, write-lock arbitration via a message queue
 | `team_init` | `remote` | Initializes a git-backed sync backend for sharing memory across teammates; prints the team key other members join with. Currently `git` is the only supported backend. |
 | `team_sync` | none | Pulls remote lessons and pushes local ones; only files sealed with the team key and an intact signature are merged. |
 | `team_status` | none | Reports last sync time, uncommitted changes, conflict count, and configured remote. |
-| `session_announce` | `role` or `territory` (optional) | Registers this session on the local session bus (presence + territory claim); doubles as a heartbeat. Sessions silent for 10 minutes are swept. |
+| `session_announce` | all optional: `territory`, `session_id`, `project_path` | Registers this session on the local session bus (presence + territory claim); doubles as a heartbeat. Sessions silent for 10 minutes are swept. |
 | `session_peers` | none | Lists live sessions on the bus with their roles and territories, so parallel tabs can split work instead of colliding. |
 | `claim_path` | `path` | Takes a fail-fast cooperative lock on a file or directory before editing shared state. A refused claim means another live session holds it. |
 | `release_path` | `path` | Releases a cooperative path lock held by this session. |
-| `session_send` | `payload` (optional `to_session`, `kind`) | Publishes an event on the session bus, directed to one live session or broadcast to all. Payloads are size-capped and treated as untrusted data by receivers. |
+| `session_send` | `kind` (required); optional `payload`, `to_session` | Publishes an event on the session bus, directed to one live session or broadcast to all. Payloads are size-capped and treated as untrusted data by receivers. |
 | `session_events` | none (optional `peek`) | Reads this session's pending bus events exactly once (cursor-based, compare-and-swap across overlapping readers); `peek` inspects without consuming. |
 | `session_wait` | none (optional `timeout_ms`) | Long-polls the session bus: returns immediately when events are already pending, otherwise parks until an event arrives or the timeout elapses (wake-on-write, on by default). With `EGC_MESH_PUSH=0` it degrades to a single `session_events` read. |
 
