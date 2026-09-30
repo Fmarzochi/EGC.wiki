@@ -14,7 +14,7 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 
 ## The 19 harnesses
 
-> Retired, after each vendor's own lifecycle decision: Gemini CLI, Continue.dev and Roo Code on 2026-08-16 (#1279); Amazon Q Developer CLI on 2026-09-30 (AWS closed new sign-ups on 2026-05-15 and ends support on 2027-04-30; the CLI became the Kiro CLI, which EGC serves as `kiro`). The retired ids are still recognized by `egc install`, `doctor`, `repair` and `auto-update`, which explain the retirement, and `egc uninstall` still cleans what those installs wrote.
+> Retired, after each vendor's own lifecycle decision: Gemini CLI, Continue.dev and Roo Code on 2026-08-16 (#1279); Amazon Q Developer CLI on 2026-09-30 (AWS closed new sign-ups on 2026-05-15 and ends support on 2027-04-30; the CLI became the Kiro CLI, which EGC serves as `kiro`). The retired ids are still recognized by `egc install`, `doctor`, `repair` and `auto-update`, which explain the retirement, and `egc uninstall` still cleans what those installs wrote. Renamed, not retired: Windsurf became Devin Desktop on 2026-06-02 (Cascade removed on 2026-09-08 in favour of Devin Local); the target id stays `windsurf` because the vendor kept `~/.codeium/windsurf/` and the `.windsurf/` workspace fallback.
 
 | # | Tool | Tier | Target id | Install path and notes |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | 4 | Codex CLI | 1 | `codex` | `~/.agents/skills/<name>/SKILL.md`; `persistent_instructions` appended |
 | 5 | OpenCode | 1 | `opencode` | `~/.config/opencode/skills/<name>/SKILL.md`; native plugin events for hooks |
 | 6 | CodeBuddy | 1 | `codebuddy` | `.codebuddy/skills/<name>/SKILL.md`; context injection |
-| 7 | Windsurf | 1 | `windsurf` | `~/.codeium/windsurf/skills/<name>/SKILL.md`; GateGuard and Guardian share `pre_run_command` |
+| 7 | Devin Desktop (Windsurf until 2026-06-02) | 1 | `windsurf` | `~/.codeium/windsurf/skills/<name>/SKILL.md`; GateGuard and Guardian share `pre_run_command` |
 | 8 | Amp | 1 | `amp` | `~/.amp/skills/<name>/SKILL.md`; Guardian and Token Crusher wired through Amp's plugin API (`.amp/plugins/` or `~/.config/amp/plugins/`) |
 | 9 | VS Code Copilot | 1 | `copilot` | `~/.github/skills/<name>/SKILL.md` |
 | 10 | Zed | 1 | `zed` | `~/.config/zed/skills/<name>/`; bootstrap into `~/.config/zed/AGENTS.md`; MCP registration into `context_servers` is done by `egc init` and the shell installers, not by the target |
@@ -63,6 +63,6 @@ For Tier 1 only: a single pipeline produces all targets, conformance tests valid
 
 ## Why three tiers
 
-Tier 2 is now reserved for the non-skill assets of Kiro and Trae, which landed in EGC before the unified pipeline was stable; those installers do similar work to the Tier 1 pipeline but with a different asset shape. Tier 3 is the entry point for any MCP-capable tool with no filesystem skill discovery. Claude Code, Windsurf, Amp, and VS Code Copilot were promoted from Tier 3 to Tier 1 once they gained a skill-discovery filesystem path.
+Tier 2 is now reserved for the non-skill assets of Kiro and Trae, which landed in EGC before the unified pipeline was stable; those installers do similar work to the Tier 1 pipeline but with a different asset shape. Tier 3 is the entry point for any MCP-capable tool with no filesystem skill discovery. Claude Code, Devin Desktop, Amp, and VS Code Copilot were promoted from Tier 3 to Tier 1 once they gained a skill-discovery filesystem path.
 
 See [[Installation]] for per-target install commands and [[Configuration]] for how `--target` and `--profile` combine.

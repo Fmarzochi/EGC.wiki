@@ -50,7 +50,7 @@ Runs automatically on every tool call, before it executes.
 | `validate_content` | `content` | Heuristically scans untrusted content (fetched web pages, third-party files, API responses, fork PR diffs) for prompt-injection patterns before it is trusted. Advisory only: returns `[FLAGGED]` or `[CLEAN]`, never blocks; the caller decides how to treat flagged content. |
 | `reduce_context` | `filepaths` (optional `mode`: `FAST_RESPONSE` or `DEEP_COGNITION`) | Loads files and mutates payloads to save token budget (Adaptive Context Routing). |
 | `orchestrate_task` | `prompt` (optional `filepaths`) | Routes a prompt against the EGC catalog of skills, agents, and rules. Keyword scoring against the local catalog by default; semantic LLM routing only with `EGC_LLM_ROUTING=1` plus a provider API key (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `OPENROUTER_API_KEY`). Also returns context-reduction metrics for any file payloads. |
-| `auto_learn` | `project_path` (optional `target_file`, `limit`) | Mines recent tool failures from session history and writes actionable recommendations to every AI tool config file found in the project (`CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, Cursor, Copilot, Windsurf, and others). Safe to call at any time; skips gracefully if no failures are found. |
+| `auto_learn` | `project_path` (optional `target_file`, `limit`) | Mines recent tool failures from session history and writes actionable recommendations to every AI tool config file found in the project (`CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, Cursor, Copilot, Devin Desktop, and others). Safe to call at any time; skips gracefully if no failures are found. |
 
 ---
 
