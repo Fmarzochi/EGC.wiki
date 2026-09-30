@@ -24,7 +24,7 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | 4 | Codex CLI | 1 | `codex` | `~/.agents/skills/<name>/SKILL.md`; `persistent_instructions` appended |
 | 5 | OpenCode | 1 | `opencode` | `~/.config/opencode/skills/<name>/SKILL.md`; native plugin events for hooks |
 | 6 | CodeBuddy | 1 | `codebuddy` | `.codebuddy/skills/<name>/SKILL.md`; context injection |
-| 7 | Devin Desktop (Windsurf until 2026-06-02) | 1 | `windsurf` | `~/.codeium/windsurf/skills/<name>/SKILL.md`; GateGuard and Guardian share `pre_run_command` |
+| 7 | Devin Desktop (Windsurf until 2026-06-02) | 1 | `windsurf` | `~/.codeium/windsurf/skills/<name>/SKILL.md`; GateGuard and Guardian as PreToolUse hooks of Devin Local in `~/.config/devin/config.json` |
 | 8 | Amp | 1 | `amp` | `~/.amp/skills/<name>/SKILL.md`; Guardian and Token Crusher wired through Amp's plugin API (`.amp/plugins/` or `~/.config/amp/plugins/`) |
 | 9 | VS Code Copilot | 1 | `copilot` | `~/.github/skills/<name>/SKILL.md` |
 | 10 | Zed | 1 | `zed` | `~/.config/zed/skills/<name>/`; bootstrap into `~/.config/zed/AGENTS.md`; MCP registration into `context_servers` is done by `egc init` and the shell installers, not by the target |
