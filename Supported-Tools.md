@@ -1,6 +1,6 @@
 # Supported Tools
 
-EGC supports 20 AI coding tools ("harnesses") through 3 integration mechanisms, documented in `docs/spec/integration-tiers.md` in the repository. This page mirrors that source.
+EGC supports 19 AI coding tools ("harnesses") through 3 integration mechanisms, documented in `docs/spec/integration-tiers.md` in the repository. This page mirrors that source.
 
 Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), after each vendor's own lifecycle decision: Gemini CLI stopped serving as a standalone product and Antigravity succeeded it on the same home directory, Continue.dev shut down, and Roo Code was archived upstream. Their adapter files remain in the tree, unregistered, for history and trivial rollback; their target ids are still recognized so every command explains the retirement.
 
@@ -12,7 +12,9 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | 2 | Custom-script (retired) | Formerly tool-specific assets via a dedicated shell script | none: Kiro, Trae and CodeBuddy assets ship through their Tier 1 adapters |
 | 3 | Protocol-only | MCP server registration plus memory protocol injection | `scripts/bootstrap-cognitive.js` plus the shell installer's MCP registration |
 
-## The 20 harnesses
+## The 19 harnesses
+
+> Retired, after each vendor's own lifecycle decision: Gemini CLI, Continue.dev and Roo Code on 2026-08-16 (#1279); Amazon Q Developer CLI on 2026-09-30 (AWS closed new sign-ups on 2026-05-15 and ends support on 2027-04-30; the CLI became the Kiro CLI, which EGC serves as `kiro`). The retired ids are still recognized by `egc install`, `doctor`, `repair` and `auto-update`, which explain the retirement, and `egc uninstall` still cleans what those installs wrote.
 
 | # | Tool | Tier | Target id | Install path and notes |
 |---|---|---|---|---|
@@ -30,12 +32,11 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | 12 | Trae | 1 | `trae` | `.trae/skills/<name>/` (project only); commands, agents, rules and the `~/.trae/MEMORY.md` memory protocol ship through the same Tier 1 adapter since the custom script was retired (`TRAE_ENV=cn` for `~/.trae-cn/`) |
 | 13 | JetBrains Junie | 1 | `junie` | `.junie/guidelines.md` (project only) |
 | 14 | Goose | 1 | `goose` | `~/.agents/skills/<name>/SKILL.md` (shared with Codex); Guardian via a `PreToolUse` hook at `~/.agents/plugins/egc-guardian/`; no Token Crusher |
-| 15 | Amazon Q Developer CLI | 1 | `amazonq` | `.amazonq/rules/` (project) plus `.amazonq/cli-agents/egc-guardian.json` (project and home); Guardian via a `preToolUse` custom-agent hook, activated with `q settings chat.defaultAgent egc-guardian` or `--agent egc-guardian`; no Token Crusher |
-| 16 | OpenHands | 1 | `openhands` | `~/.agents/skills/<name>/SKILL.md` (shared with Codex and Goose) plus `.openhands/hooks.json` (project); Guardian via a `pre_tool_use` hook; no Token Crusher |
-| 17 | Aider | 1 | `aider` | `.aider/skills/<name>.md` (project only); paths merged into the `read:` list of `.aider.conf.yml` |
-| 18 | Cline | 1 | `cline` | `.clinerules/` (project only); rules flattened with collision-safe namespaced filenames |
-| 19 | Warp | 1 | `warp` | `.warp/skills/<name>.md` plus a skill index merged into the project root `AGENTS.md` (project only); uninstall removes only the EGC block |
-| 20 | Qwen Code | 1 | `qwen` | `.qwen/skills/<name>/SKILL.md` (project only); no hook wiring |
+| 15 | OpenHands | 1 | `openhands` | `~/.agents/skills/<name>/SKILL.md` (shared with Codex and Goose) plus `.openhands/hooks.json` (project); Guardian via a `pre_tool_use` hook; no Token Crusher |
+| 16 | Aider | 1 | `aider` | `.aider/skills/<name>.md` (project only); paths merged into the `read:` list of `.aider.conf.yml` |
+| 17 | Cline | 1 | `cline` | `.clinerules/` (project only); rules flattened with collision-safe namespaced filenames |
+| 18 | Warp | 1 | `warp` | `.warp/skills/<name>.md` plus a skill index merged into the project root `AGENTS.md` (project only); uninstall removes only the EGC block |
+| 19 | Qwen Code | 1 | `qwen` | `.qwen/skills/<name>/SKILL.md` (project only); no hook wiring |
 
 Kiro, Trae and CodeBuddy are fully on the unified pipeline: their non-skill assets moved into the Tier 1 adapters and the shell scripts they used to depend on no longer exist in the repository.
 
@@ -49,7 +50,7 @@ Every harness takes part in the real-time session mesh through two always-on lay
 
 ## What "supported" guarantees
 
-For all 20 harnesses:
+For all 19 harnesses:
 
 - The install path is documented
 - MCP server registration, where the tool supports MCP
