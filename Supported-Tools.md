@@ -19,24 +19,27 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | # | Tool | Tier | Target id | Install path and notes |
 |---|---|---|---|---|
 | 1 | Claude Code | 1 | `claude` | `~/.claude/skills/<name>/SKILL.md`; cognitive bootstrap via `~/.claude/CLAUDE.md`; MCP registration through `claude mcp add -s user`, driven by `egc init` and the shell installers |
-| 2 | Antigravity (AGY) | 1 | `antigravity` | `.agents/` (project-scoped, per repo): skills, agents, rules, commands, and GateGuard hooks; no home-level target |
-| 3 | Cursor | 1 | `cursor` | `~/.cursor/`; rules injected into global cursor rules |
-| 4 | Codex CLI | 1 | `codex` | `~/.agents/skills/<name>/SKILL.md`; `persistent_instructions` appended |
+| 2 | Antigravity (AGY) | 1 | `antigravity` | `.agents/` (project-scoped, per repo): skills, the agents as subagents in `.agents/agents/`, rules, and the commands as skills; the Guardian, the GateGuard and the session-mesh notice as the `egc-guardian`, `egc-gateguard` and `egc-mesh-notice` named hooks in `.agents/hooks.json`, and globally in `~/.gemini/config/hooks.json` through the `egc` target, which also installs skills, rules and agents under `~/.gemini/config/` and generates `~/.gemini/AGENTS.md` |
+| 3 | Cursor | 1 | `cursor` | `.cursor/` (project-scoped): rules as `.cursor/rules/*.mdc`, the Guardian and Token Crusher hooks in `.cursor/hooks.json`, the project `.mcp.json` servers merged into `.cursor/mcp.json`; the rule `.cursor/rules/egc-context.mdc` is generated at install time; the user-level `~/.cursor/mcp.json` registration comes from `egc init` |
+| 4 | Codex CLI | 1 | `codex` | `~/.agents/skills/<name>/SKILL.md`; the memory protocol in the top-level `developer_instructions` key of `~/.codex/config.toml` |
 | 5 | OpenCode | 1 | `opencode` | `~/.config/opencode/skills/<name>/SKILL.md`; native plugin events for hooks |
-| 6 | CodeBuddy | 1 | `codebuddy` | `.codebuddy/skills/<name>/SKILL.md`; context injection |
+| 6 | CodeBuddy | 1 | `codebuddy` | `.codebuddy/skills/<name>/SKILL.md`; the memory protocol as a marker block in `~/.codebuddy/CODEBUDDY.md`; hooks in `hooks.json`, with the Token Crusher rewrite returned as `modifiedInput` |
 | 7 | Devin Desktop (Windsurf until 2026-06-02) | 1 | `windsurf` | `~/.codeium/windsurf/skills/<name>/SKILL.md`; GateGuard and Guardian as PreToolUse hooks of Devin Local in `~/.config/devin/config.json` |
-| 8 | Amp | 1 | `amp` | `~/.amp/skills/<name>/SKILL.md`; Guardian and Token Crusher wired through Amp's plugin API (`.amp/plugins/` or `~/.config/amp/plugins/`) |
-| 9 | VS Code Copilot | 1 | `copilot` | `~/.github/skills/<name>/SKILL.md` |
-| 10 | Zed | 1 | `zed` | `~/.config/zed/skills/<name>/`; bootstrap into `~/.config/zed/AGENTS.md`; MCP registration into `context_servers` is done by `egc init` and the shell installers, not by the target |
+| 8 | Amp | 1 | `amp` | `~/.agents/skills/<name>/SKILL.md` (home) and `.agents/skills/<name>/SKILL.md` (project), the directories Amp discovers; Guardian and Token Crusher wired through Amp's plugin API (`.amp/plugins/` or `~/.config/amp/plugins/`) |
+| 9 | VS Code Copilot | 1 | `copilot` | `~/.copilot/skills/<name>/SKILL.md`, where VS Code reads personal skills; agents, commands and rules as library folders under `~/.github/` |
+| 10 | Zed | 1 | `zed` | `~/.agents/skills/<name>/SKILL.md` (the only global directory Zed reads, shared with Codex, Goose, OpenHands and Crush); bootstrap into `~/.config/zed/AGENTS.md`; MCP registration into `context_servers` is done by `egc init` and the shell installers, not by the target |
 | 11 | Kiro | 1 | `kiro` | `~/.kiro/skills/<name>/` (home) and `.kiro/skills/<name>/` (project); project-local agents, steering docs, hooks and settings ship through the same Tier 1 adapter since the custom script was retired |
-| 12 | Trae | 1 | `trae` | `.trae/skills/<name>/` (project only); commands, agents, rules and the `~/.trae/MEMORY.md` memory protocol ship through the same Tier 1 adapter since the custom script was retired (`TRAE_ENV=cn` for `~/.trae-cn/`) |
+| 12 | Trae | 1 | `trae` | `.trae/skills/<name>/` (project only); commands, agents, rules and the `~/.trae/user_rules/egc-memory.md` memory protocol ship through the same Tier 1 adapter since the custom script was retired (`TRAE_ENV=cn` for `~/.trae-cn/`) |
 | 13 | JetBrains Junie | 1 | `junie` | `.junie/guidelines.md` (project only) |
 | 14 | Goose | 1 | `goose` | `~/.agents/skills/<name>/SKILL.md` (shared with Codex); Guardian via a `PreToolUse` hook at `~/.agents/plugins/egc-guardian/`; no Token Crusher |
 | 15 | OpenHands | 1 | `openhands` | `~/.agents/skills/<name>/SKILL.md` (shared with Codex and Goose) plus `.openhands/hooks.json` (project); Guardian via a `pre_tool_use` hook; no Token Crusher |
 | 16 | Aider | 1 | `aider` | `.aider/skills/<name>.md` (project only); paths merged into the `read:` list of `.aider.conf.yml` |
 | 17 | Cline | 1 | `cline` | `.clinerules/` (project only); rules flattened with collision-safe namespaced filenames |
-| 18 | Warp | 1 | `warp` | `.warp/skills/<name>.md` plus a skill index merged into the project root `AGENTS.md` (project only); uninstall removes only the EGC block |
-| 19 | Qwen Code | 1 | `qwen` | `.qwen/skills/<name>/SKILL.md` (project only); no hook wiring |
+| 18 | Warp | 1 | `warp` | `.warp/skills/<name>/SKILL.md`, the layout Warp invokes as `/<name>`, plus a skill index merged into the project root `AGENTS.md` (project only); uninstall removes only the EGC block |
+| 19 | Qwen Code | 1 | `qwen` | `.qwen/skills/<name>/SKILL.md` (project only); Guardian and Token Crusher hooks merged into `.qwen/settings.json` |
+| 20 | Kimi Code CLI | 1 | `kimi` | `~/.kimi-code/skills/<name>/SKILL.md` (home only; `KIMI_CODE_HOME` moves the root); agents, commands and rules as library folders; MCP servers in `~/.kimi-code/mcp.json` |
+| 21 | Crush (Charmbracelet) | 1 | `crush` | `~/.agents/skills/<name>/SKILL.md` (shared root); agents, commands and rules under `~/.config/crush/`; Guardian and Token Crusher hooks and the MCP servers in `crush.json`; memory protocol in `CRUSH.md` |
+| 22 | Auggie (Augment Code) | 1 | `auggie` | `~/.augment/skills/<name>/SKILL.md` (home) and `.augment/skills/<name>/SKILL.md` (project); commands flat under `.augment/commands/`, rules under `.augment/rules/`; no hook API, so no Guardian or Token Crusher |
 
 Kiro, Trae and CodeBuddy are fully on the unified pipeline: their non-skill assets moved into the Tier 1 adapters and the shell scripts they used to depend on no longer exist in the repository.
 
@@ -44,9 +47,9 @@ Kiro, Trae and CodeBuddy are fully on the unified pipeline: their non-skill asse
 
 Every harness takes part in the real-time session mesh through two always-on layers, plus a native turn signal where the host can inject context:
 
-1. **MCP bus (all 20)**: `session_announce`, `session_events`, `session_send`, `claim_path`, `working_memory_*`, and the long-poll `session_wait` (wake-on-write, on by default; `EGC_MESH_PUSH=0` opts a server out).
-2. **Cognitive protocol (all 20; v6 since v1.1.22)**: every install's context file teaches the agent to announce presence after restoring state, drain events on the `[egc-mesh]` notice, drain `session_events` at the start of every turn while busy, claim paths before shared edits, and park with `session_wait` when idle.
-3. **Native turn signal**: a `UserPromptSubmit`-style hook injects a one-line drain notice on Claude Code, Antigravity (project and global), Codex CLI, Trae, Amp, and Kiro. The remaining harnesses expose no per-turn injection surface and rely on layers 1 and 2.
+1. **MCP bus (all 22)**: `session_announce`, `session_events`, `session_send`, `claim_path`, `working_memory_*`, and the long-poll `session_wait` (wake-on-write, on by default; `EGC_MESH_PUSH=0` opts a server out).
+2. **Cognitive protocol (all 22; v9 on main)**: every install's context file teaches the agent to announce presence after restoring state, drain events on the `[egc-mesh]` notice, drain `session_events` at the start of every turn while busy, claim paths before shared edits, and park with `session_wait` when idle.
+3. **Native turn signal**: a per-turn hook injects a one-line drain notice on Claude Code, Antigravity (the `egc-mesh-notice` PreInvocation hook, project and global), Codex CLI, Trae, Amp, and Kiro. The remaining harnesses expose no per-turn injection surface and rely on layers 1 and 2.
 
 ## What "supported" guarantees
 

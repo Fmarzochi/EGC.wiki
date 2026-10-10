@@ -47,7 +47,7 @@ npm install -g @egchq/egc
 egc install --target zed
 ```
 
-The target installs skills under `~/.config/zed/skills/` and the bootstrap into `~/.config/zed/AGENTS.md`. The MCP servers reach Zed's `context_servers` in `~/.config/zed/settings.json` through `egc init` or the shell installers, which detect Zed on their own.
+The target installs skills under the shared `~/.agents/skills/` (the only global directory Zed reads) and the bootstrap into `~/.config/zed/AGENTS.md`. The MCP servers reach Zed's `context_servers` in `~/.config/zed/settings.json` through `egc init` or the shell installers, which detect Zed on their own.
 
 ---
 
