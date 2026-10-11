@@ -53,7 +53,7 @@ See [MCP Servers](MCP-Servers) for the full tool list.
 
 ## Supported tools
 
-22 tools: Claude Code, Antigravity, Cursor, Codex CLI, OpenCode, CodeBuddy, Devin Desktop, Amp, VS Code Copilot, Zed, Kiro, Trae, JetBrains Junie, Goose, OpenHands, Aider, Cline, Warp, Qwen Code, Kimi Code CLI, Crush, and Auggie (Augment Code). See [Supported Tools](Supported-Tools) for the full tier breakdown.
+23 tools: Claude Code, Antigravity, Cursor, Codex CLI, OpenCode, CodeBuddy, Devin Desktop, Amp, VS Code Copilot, Zed, Kiro, Trae, JetBrains Junie, Goose, OpenHands, Aider, Cline, Warp, Qwen Code, Kimi Code CLI, Crush, Auggie (Augment Code), and Mistral Vibe. See [Supported Tools](Supported-Tools) for the full tier breakdown.
 
 ---
 

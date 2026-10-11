@@ -40,6 +40,7 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | 20 | Kimi Code CLI | 1 | `kimi` | `~/.kimi-code/skills/<name>/SKILL.md` (home only; `KIMI_CODE_HOME` moves the root); agents, commands and rules as library folders; MCP servers in `~/.kimi-code/mcp.json` |
 | 21 | Crush (Charmbracelet) | 1 | `crush` | `~/.agents/skills/<name>/SKILL.md` (shared root); agents, commands and rules under `~/.config/crush/`; Guardian and Token Crusher hooks and the MCP servers in `crush.json`; memory protocol in `CRUSH.md` |
 | 22 | Auggie (Augment Code) | 1 | `auggie` | `~/.augment/skills/<name>/SKILL.md` (home) and `.augment/skills/<name>/SKILL.md` (project); commands flat under `.augment/commands/`, rules under `.augment/rules/`; no hook API, so no Guardian or Token Crusher |
+| 23 | Mistral Vibe | 1 | `vibe` | `~/.vibe/skills/<name>/SKILL.md` (home; `VIBE_HOME` moves the root) and `.vibe/skills/<name>/SKILL.md` (project, trusted folders only); agents, commands and rules under `egc/library/`; the root `AGENTS.md` as `~/.vibe/AGENTS.md`; Guardian and Token Crusher as `[[hooks]]` entries of type `pre_tool` in `hooks.toml`; MCP servers registered by `egc init` as `[[mcp_servers]]` tables with `transport = "stdio"` in `config.toml` |
 
 Kiro, Trae and CodeBuddy are fully on the unified pipeline: their non-skill assets moved into the Tier 1 adapters and the shell scripts they used to depend on no longer exist in the repository.
 
@@ -47,8 +48,8 @@ Kiro, Trae and CodeBuddy are fully on the unified pipeline: their non-skill asse
 
 Every harness takes part in the real-time session mesh through two always-on layers, plus a native turn signal where the host can inject context:
 
-1. **MCP bus (all 22)**: `session_announce`, `session_events`, `session_send`, `claim_path`, `working_memory_*`, and the long-poll `session_wait` (wake-on-write, on by default; `EGC_MESH_PUSH=0` opts a server out).
-2. **Cognitive protocol (all 22; v9 on main)**: every install's context file teaches the agent to announce presence after restoring state, drain events on the `[egc-mesh]` notice, drain `session_events` at the start of every turn while busy, claim paths before shared edits, and park with `session_wait` when idle.
+1. **MCP bus (all 23)**: `session_announce`, `session_events`, `session_send`, `claim_path`, `working_memory_*`, and the long-poll `session_wait` (wake-on-write, on by default; `EGC_MESH_PUSH=0` opts a server out).
+2. **Cognitive protocol (all 23; v9 on main)**: every install's context file teaches the agent to announce presence after restoring state, drain events on the `[egc-mesh]` notice, drain `session_events` at the start of every turn while busy, claim paths before shared edits, and park with `session_wait` when idle.
 3. **Native turn signal**: a per-turn hook injects a one-line drain notice on Claude Code, Antigravity (the `egc-mesh-notice` PreInvocation hook, project and global), Codex CLI, Trae, Amp, and Kiro. The remaining harnesses expose no per-turn injection surface and rely on layers 1 and 2.
 
 ## What "supported" guarantees
