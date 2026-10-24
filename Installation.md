@@ -38,7 +38,7 @@ npm install -g @egchq/egc
 egc install --target copilot
 ```
 
-This installs EGC skills under `~/.github/skills/`, which VS Code Copilot discovers automatically. Memory is shared across targets: context saved while using Copilot is the same state used by Claude Code, Cursor, Antigravity, Devin Desktop, and the rest of the supported tools.
+This installs EGC skills under `~/.copilot/skills/`, where VS Code reads personal skills (the `~/.github/skills/` copies of older installs are retired on upgrade). Memory is shared across targets: context saved while using Copilot is the same state used by Claude Code, Cursor, Antigravity, Devin Desktop, and the rest of the supported tools.
 
 ### Zed
 

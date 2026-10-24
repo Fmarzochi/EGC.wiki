@@ -49,12 +49,12 @@ Kiro, Trae and CodeBuddy are fully on the unified pipeline: their non-skill asse
 Every harness takes part in the real-time session mesh through two always-on layers, plus a native turn signal where the host can inject context:
 
 1. **MCP bus (all 23)**: `session_announce`, `session_events`, `session_send`, `claim_path`, `working_memory_*`, and the long-poll `session_wait` (wake-on-write, on by default; `EGC_MESH_PUSH=0` opts a server out).
-2. **Cognitive protocol (all 23; v9 on main)**: every install's context file teaches the agent to announce presence after restoring state, drain events on the `[egc-mesh]` notice, drain `session_events` at the start of every turn while busy, claim paths before shared edits, and park with `session_wait` when idle.
+2. **Cognitive protocol (all 29; v9 since v1.1.23)**: every install's context file teaches the agent to announce presence after restoring state, drain events on the `[egc-mesh]` notice, drain `session_events` at the start of every turn while busy, claim paths before shared edits, and park with `session_wait` when idle.
 3. **Native turn signal**: a per-turn hook injects a one-line drain notice on Claude Code, Antigravity (the `egc-mesh-notice` PreInvocation hook, project and global), Codex CLI, Trae, Amp, and Kiro. The remaining harnesses expose no per-turn injection surface and rely on layers 1 and 2.
 
 ## What "supported" guarantees
 
-For all 19 harnesses:
+For all 29 harnesses:
 
 - The install path is documented
 - MCP server registration, where the tool supports MCP

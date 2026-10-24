@@ -2,7 +2,7 @@
 
 EGC gives every AI agent the same brain: persistent memory that remembers, understands, protects, filters, and coordinates across every session and every tool.
 
-**Version:** 1.1.22 | **License:** Apache 2.0 | **Node.js:** >= 20
+**Version:** 1.1.23 | **License:** Apache 2.0 | **Node.js:** >= 20
 
 ---
 
@@ -53,7 +53,7 @@ See [MCP Servers](MCP-Servers) for the full tool list.
 
 ## Supported tools
 
-23 tools: Claude Code, Antigravity, Cursor, Codex CLI, OpenCode, CodeBuddy, Devin Desktop, Amp, VS Code Copilot, Zed, Kiro, Trae, JetBrains Junie, Goose, OpenHands, Aider, Cline, Warp, Qwen Code, Kimi Code CLI, Crush, Auggie (Augment Code), and Mistral Vibe. See [Supported Tools](Supported-Tools) for the full tier breakdown.
+29 tools: Claude Code, Antigravity, Cursor, Codex CLI, OpenCode, CodeBuddy, Devin Desktop, Amp, VS Code Copilot, Zed, Kiro, Trae, JetBrains Junie, Goose, OpenHands, Aider, Cline, Warp, Qwen Code, Kimi Code CLI, Crush, Auggie (Augment Code), Mistral Vibe, Grok Build, Kilo Code CLI, MiMo Code, Pi, Droid (Factory), and Letta Code. See [Supported Tools](Supported-Tools) for the full tier breakdown.
 
 ---
 
