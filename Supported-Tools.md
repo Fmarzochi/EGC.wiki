@@ -1,6 +1,6 @@
 # Supported Tools
 
-EGC supports 19 AI coding tools ("harnesses") through 3 integration mechanisms, documented in `docs/spec/integration-tiers.md` in the repository. This page mirrors that source.
+EGC supports 29 AI coding tools ("harnesses") through 3 integration mechanisms, documented in `docs/spec/integration-tiers.md` in the repository. This page mirrors that source.
 
 Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), after each vendor's own lifecycle decision: Gemini CLI stopped serving as a standalone product and Antigravity succeeded it on the same home directory, Continue.dev shut down, and Roo Code was archived upstream. Their adapter files remain in the tree, unregistered, for history and trivial rollback; their target ids are still recognized so every command explains the retirement.
 
@@ -12,7 +12,7 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | 2 | Custom-script (retired) | Formerly tool-specific assets via a dedicated shell script | none: Kiro, Trae and CodeBuddy assets ship through their Tier 1 adapters |
 | 3 | Protocol-only | MCP server registration plus memory protocol injection | `scripts/bootstrap-cognitive.js` plus the shell installer's MCP registration |
 
-## The 19 harnesses
+## The 29 harnesses
 
 > Retired, after each vendor's own lifecycle decision: Gemini CLI, Continue.dev and Roo Code on 2026-08-16 (#1279); Amazon Q Developer CLI on 2026-09-30 (AWS closed new sign-ups on 2026-05-15 and ends support on 2027-04-30; the CLI became the Kiro CLI, which EGC serves as `kiro`). The retired ids are still recognized by `egc install`, `doctor`, `repair` and `auto-update`, which explain the retirement, and `egc uninstall` still cleans what those installs wrote. Renamed, not retired: Windsurf became Devin Desktop on 2026-06-02 (Cascade removed on 2026-09-08 in favour of Devin Local); the target id stays `windsurf` because the vendor kept `~/.codeium/windsurf/` and the `.windsurf/` workspace fallback.
 
@@ -41,6 +41,12 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | 21 | Crush (Charmbracelet) | 1 | `crush` | `~/.agents/skills/<name>/SKILL.md` (shared root); agents, commands and rules under `~/.config/crush/`; Guardian and Token Crusher hooks and the MCP servers in `crush.json`; memory protocol in `CRUSH.md` |
 | 22 | Auggie (Augment Code) | 1 | `auggie` | `~/.augment/skills/<name>/SKILL.md` (home) and `.augment/skills/<name>/SKILL.md` (project); commands flat under `.augment/commands/`, rules under `.augment/rules/`; no hook API, so no Guardian or Token Crusher |
 | 23 | Mistral Vibe | 1 | `vibe` | `~/.vibe/skills/<name>/SKILL.md` (home; `VIBE_HOME` moves the root) and `.vibe/skills/<name>/SKILL.md` (project, trusted folders only); agents, commands and rules under `egc/library/`; the root `AGENTS.md` as `~/.vibe/AGENTS.md`; Guardian and Token Crusher as `[[hooks]]` entries of type `pre_tool` in `hooks.toml`; MCP servers registered by `egc init` as `[[mcp_servers]]` tables with `transport = "stdio"` in `config.toml` |
+| 24 | Grok Build | 1 | `grok` | `~/.grok/skills/<name>/SKILL.md` (home only; `GROK_HOME` moves the root); the root `AGENTS.md` as `~/.grok/AGENTS.md`, the global rules file Grok reads; the Guardian as the `PreToolUse` hook file `~/.grok/hooks/egc-guardian.json`; no Token Crusher; MCP servers as `[mcp_servers.<id>]` tables in `~/.grok/config.toml` |
+| 25 | Kilo Code CLI | 1 | `kilo` | `~/.config/kilo/skills/<name>/SKILL.md` (home only; `XDG_CONFIG_HOME` moves the root); OpenCode's layout for agents, commands, `AGENTS.md` and plugins; Guardian, Token Crusher and session restoration through the same in-process plugin as OpenCode; MCP servers under the `mcp` key of `kilo.json` |
+| 26 | MiMo Code | 1 | `mimo` | `~/.config/mimocode/skills/<name>/SKILL.md` (home only; an absolute `MIMOCODE_HOME` or `XDG_CONFIG_HOME` moves the root); OpenCode's layout; the same in-process plugin as OpenCode and Kilo; MCP servers under the `mcp` key of `mimocode.json` |
+| 27 | Pi | 1 | `pi` | `~/.pi/agent/skills/<name>/SKILL.md` (home only; `PI_CODING_AGENT_DIR` moves the agent directory); commands as prompt templates under `prompts/`; the root `AGENTS.md` as global instructions; Guardian and Token Crusher as the extension `extensions/egc-guardian.js`; MCP servers under `mcpServers` in the agent directory's `mcp.json` |
+| 28 | Droid (Factory) | 1 | `droid` | `~/.factory/skills/<name>/SKILL.md` (home only); commands under `~/.factory/commands/`; the root `AGENTS.md` as personal instructions; Claude Code compatible hooks merged under `hooks` in `~/.factory/settings.json`; MCP servers under `mcpServers` in `~/.factory/mcp.json` |
+| 29 | Letta Code | 1 | `letta` | `~/.letta/skills/<name>/SKILL.md` (home only, the computer-scoped root); Letta Code documents no MCP config, hook or rules file, so agents, commands, rules and `AGENTS.md` ship as reference copies under `egc/library/` and no server or hook is wired |
 
 Kiro, Trae and CodeBuddy are fully on the unified pipeline: their non-skill assets moved into the Tier 1 adapters and the shell scripts they used to depend on no longer exist in the repository.
 
@@ -48,7 +54,7 @@ Kiro, Trae and CodeBuddy are fully on the unified pipeline: their non-skill asse
 
 Every harness takes part in the real-time session mesh through two always-on layers, plus a native turn signal where the host can inject context:
 
-1. **MCP bus (all 23)**: `session_announce`, `session_events`, `session_send`, `claim_path`, `working_memory_*`, and the long-poll `session_wait` (wake-on-write, on by default; `EGC_MESH_PUSH=0` opts a server out).
+1. **MCP bus (24 of 29: `egc init` registers the servers in the user-level config of 23 tools and the Devin Desktop project target writes `.devin/mcp_config.local.json`; CodeBuddy, Trae, Aider, Cline and Letta Code get no registration)**: `session_announce`, `session_events`, `session_send`, `claim_path`, `working_memory_*`, and the long-poll `session_wait` (wake-on-write, on by default; `EGC_MESH_PUSH=0` opts a server out).
 2. **Cognitive protocol (all 29; v9 since v1.1.23)**: every install's context file teaches the agent to announce presence after restoring state, drain events on the `[egc-mesh]` notice, drain `session_events` at the start of every turn while busy, claim paths before shared edits, and park with `session_wait` when idle.
 3. **Native turn signal**: a per-turn hook injects a one-line drain notice on Claude Code, Antigravity (the `egc-mesh-notice` PreInvocation hook, project and global), Codex CLI, Trae, Amp, and Kiro. The remaining harnesses expose no per-turn injection surface and rely on layers 1 and 2.
 
