@@ -43,6 +43,7 @@ Without a recognized command, arguments are routed to `install` (so `egc typescr
 | `egc run` | Run a command through the Token Crusher (--raw skips compression) |
 | `egc saved` | Accumulated Token Crusher savings, short summary |
 | `egc gain` | Full savings panel (--history for the run-by-run log) |
+| `egc context` | Rank the project files for a task and print the briefing (--explain for the signal table) |
 | `egc discover` | Scan recent session transcripts for crushable output that skipped the crusher |
 | `egc crusher-shim` | Install, uninstall or check the PATH-level Token Crusher binary shim (git, npm, pip, gh and friends) for tools without hook support |
 | `egc claw` | NanoClaw REPL: persistent session-aware agent loop with Markdown history |
