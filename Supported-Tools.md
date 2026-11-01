@@ -32,7 +32,7 @@ Gemini CLI, Continue.dev, and Roo Code were retired on 2026-08-16 (v1.1.19), aft
 | 12 | Trae | 1 | `trae` | `.trae/skills/<name>/` (project only); commands, agents, rules and the `~/.trae/user_rules/egc-memory.md` memory protocol ship through the same Tier 1 adapter since the custom script was retired (`TRAE_ENV=cn` for `~/.trae-cn/`) |
 | 13 | JetBrains Junie | 1 | `junie` | `.junie/guidelines.md` (project only) |
 | 14 | Goose | 1 | `goose` | `~/.agents/skills/<name>/SKILL.md` (shared with Codex); Guardian via a `PreToolUse` hook at `~/.agents/plugins/egc-guardian/`; no Token Crusher |
-| 15 | OpenHands | 1 | `openhands` | `~/.agents/skills/<name>/SKILL.md` (shared with Codex and Goose) plus `.openhands/hooks.json` (project); Guardian via a `pre_tool_use` hook; no Token Crusher |
+| 15 | OpenHands | 1 | `openhands` | `~/.agents/skills/<name>/SKILL.md` (shared with Codex and Goose) plus `.openhands/hooks.json` (project); Guardian via a `pre_tool_use` hook; no Token Crusher; the memory protocol in `~/.openhands/skills/egc-memory.md`, written by `egc init`, the one file OpenHands puts whole into the system prompt of every conversation (a skill of your own already there is left untouched) |
 | 16 | Aider | 1 | `aider` | `.aider/skills/<name>.md` (project only); paths merged into the `read:` list of `.aider.conf.yml` |
 | 17 | Cline | 1 | `cline` | `.clinerules/` (project only); rules flattened with collision-safe namespaced filenames |
 | 18 | Warp | 1 | `warp` | `.warp/skills/<name>/SKILL.md`, the layout Warp invokes as `/<name>`, plus a skill index merged into the project root `AGENTS.md` (project only); uninstall removes only the EGC block |
