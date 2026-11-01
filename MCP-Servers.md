@@ -27,7 +27,7 @@ Storage engine: SQLite with WAL mode, write-lock arbitration via a message queue
 | `detect_patterns` | none (optional `window_days`, `min_occurrences`) | Analyzes captured hook events for recurring shell commands or error signatures using frequency analysis; suggests automation. |
 | `compress_observations` | none (optional `project_path`, `since`, `limit`) | Compresses raw hook observations into typed summaries (`tool_failure`, `tool_success`, `file_edit`, `generic`) to reduce token cost. Marks observations compressed rather than deleting them. |
 | `team_init` | `remote` | Initializes a git-backed sync backend for sharing memory across teammates; prints the team key other members join with. Currently `git` is the only supported backend. |
-| `team_sync` | none | Pulls remote lessons and pushes local ones; only files sealed with the team key and an intact signature are merged. |
+| `team_sync` | none | Pulls the teammates' state files, sealed with the team key, merges them into the local project memory and pushes the local state sealed the same way; nothing else leaves the machine, and only files that open with the team key and an intact signature are merged. |
 | `team_status` | none | Reports last sync time, uncommitted changes, conflict count, and configured remote. |
 | `session_announce` | all optional: `territory`, `session_id`, `project_path` | Registers this session on the local session bus (presence + territory claim); doubles as a heartbeat. Sessions silent for 10 minutes are swept. |
 | `session_peers` | none | Lists live sessions on the bus with their roles and territories, so parallel tabs can split work instead of colliding. |
