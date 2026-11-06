@@ -42,6 +42,7 @@ Full guide: [Installation](https://github.com/Fmarzochi/EGC/blob/main/docs/insta
 **egc-memory** - persistent project memory, lessons, team sync, and the session bus (24 tools)
 - `get_state({})` reads context at session start
 - `update_state({...})` saves decisions at session end
+- `team_init`, `team_sync` and `team_status` keep that state in step across your own machines through a private git remote: see [Team Brain](Team-Brain)
 
 **egc-guardian** - validation and routing layer (6 tools)
 - blocks shell injection, destructive commands, and writes to credential paths
